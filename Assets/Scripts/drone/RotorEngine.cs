@@ -9,21 +9,21 @@ public class RotorEngine : MonoBehaviour
     public enum RotationDirection { CW, CCW }
     RotationDirection rotationDirection;
 
+    // Rotorの親GameObjectであるDroneのRigidbodyを取得するため
     Rigidbody DroneRb;
 
-    // 推力係数, トルク係数, 最大回転数
-    float thrustCoef;
-    float torqueCoef;
+    // ローターにより発生する力に関する定数。ドローンの動きはすべてこれらの力によって決まる。
+    // 推力とは、物体を前進させる力のこと。ドローンの場合、プロペラにより上向きの力が発生する。
+    // トルクとは、回転を引き起こす力のこと。ドローンの場合、プロペラの回転によって逆回転のトルクが発生する。
+    float thrustCoef; // 推力係数
+    float torqueCoef; // トルク係数
+
+    // ローターの最大回転数
     float maxRpm;
 
     // 目標回転数
     float targetRpm = 0f;
 
-
-    void Start()
-    {
-        DroneRb = GetComponentInParent<Rigidbody>() ?? throw new System.Exception("Rigidbody component not found in parent for " + gameObject.name);
-    }
 
     // !!注意!! この関数を必ず最初に呼び出すこと
     // thrustCoef: 推力係数, torqueCoef: トルク係数, maxRpm: 最大回転数
@@ -37,6 +37,28 @@ public class RotorEngine : MonoBehaviour
         ValidateParam();
         Debug.Log("RotorEngineが初期化されました: " + gameObject.name);
     }
+
+    // ローターの最大回転数を取得する
+    public float GetMaxRpm()
+    {
+        return maxRpm;
+    }
+
+    // ローターの目標回転数を設定する
+    public void SetRpm(float rpm)
+    {
+        ValidateRpm();
+        targetRpm = rpm;
+    }
+
+    void Start()
+    {
+        DroneRb = GetComponentInParent<Rigidbody>() ?? throw new System.Exception("Rigidbody component not found in parent for " + gameObject.name);
+    }
+
+    /*
+        バリデーション
+    */
 
     void ValidateParam()
     {
@@ -56,18 +78,6 @@ public class RotorEngine : MonoBehaviour
         {
             throw new System.Exception("Invalid rotation direction for " + gameObject.name);
         }
-    }
-
-    public float GetMaxRpm()
-    {
-        return maxRpm;
-    }
-
-    // ローターの目標回転数を設定する
-    public void SetRpm(float rpm)
-    {
-        ValidateRpm();
-        targetRpm = rpm;
     }
 
     void ValidateRpm()
