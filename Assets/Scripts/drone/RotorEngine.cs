@@ -102,7 +102,7 @@ public class RotorEngine : MonoBehaviour
     // 推力は、物体を前進させる力のこと。ドローンの場合、プロペラにより上向きの力が発生する。
     void AddThrust()
     {
-        DroneRb.AddForceAtPosition(transform.up * thrustCoef * Mathf.Pow(targetRpm, 2), transform.position);
+        DroneRb.AddForceAtPosition(transform.up * thrustCoef * targetRpm, transform.position);
     }
 
     // トルクを加える
