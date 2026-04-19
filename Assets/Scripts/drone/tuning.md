@@ -1,5 +1,8 @@
 # ドローン定数チューニングガイド
 
+## 前提
+Droneの重さ`Mass = 1`.
+
 ## チューニングが必要な定数
 
 ### A. ローター物理定数（`RotorController.cs`）
@@ -29,7 +32,7 @@
 | 定数 | 現在値 |
 |------|--------|
 | `minThrottle` / `maxThrottle` | 0 〜 1 |
-| `minAngularVelocity` / `maxAngularVelocity` | ±π rad/s |
+| `minAngularVelocity` / `maxAngularVelocity` | ±3/2\*π rad/s |
 | `minPitchAngle` / `maxPitchAngle` | ±π/4 rad |
 | `minRollAngle` / `maxRollAngle` | ±π/4 rad |
 
