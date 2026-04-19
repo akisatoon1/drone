@@ -50,6 +50,9 @@ public class DroneController : MonoBehaviour
         rotorController.SetFRRpm(rpm - yawRpmDiff + pitchRpmDiff - rollRpmDiff);
         rotorController.SetRLRpm(rpm - yawRpmDiff - pitchRpmDiff + rollRpmDiff);
         rotorController.SetRRRpm(rpm + yawRpmDiff - pitchRpmDiff - rollRpmDiff);
+
+        // デバッグ用: 各動きに必要な回転数のスロットル差分を表示する。
+        Debug.Log(yawRpmDiff / rotorController.GetMaxRpm() + ", " + pitchRpmDiff / rotorController.GetMaxRpm() + ", " + rollRpmDiff / rotorController.GetMaxRpm());
     }
 
     /*

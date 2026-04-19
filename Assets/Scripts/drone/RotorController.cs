@@ -12,7 +12,7 @@ public class RotorController
     // 全てのローターは同じ性能であるため。
     // これらのパラメータの意味に関する説明はRotorEngine.csを参照
     const float thrustCoef = 0.491f;
-    const float torqueCoef = 10f;
+    const float torqueCoef = 100f;
     const float maxRpm = 10f;
 
 
