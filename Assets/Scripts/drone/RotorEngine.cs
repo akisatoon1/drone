@@ -5,21 +5,25 @@ using UnityEngine;
 
 public class RotorEngine : MonoBehaviour
 {
-    Rigidbody DroneRb;
+    // 回転方向（CW: 時計回り, CCW: 反時計回り）
+    public enum RotationDirection { CW, CCW }
+    RotationDirection rotationDirection;
 
-    void Start()
-    {
-        DroneRb = GetComponentInParent<Rigidbody>() ?? throw new System.Exception("Rigidbody component not found in parent for " + gameObject.name);
-    }
+    Rigidbody DroneRb;
 
     // 推力係数, トルク係数, 最大回転数
     float thrustCoef;
     float torqueCoef;
     float maxRpm;
 
-    // 回転方向（CW: 時計回り, CCW: 反時計回り）
-    public enum RotationDirection { CW, CCW }
-    public RotationDirection rotationDirection;
+    // 目標回転数
+    float targetRpm = 0f;
+
+
+    void Start()
+    {
+        DroneRb = GetComponentInParent<Rigidbody>() ?? throw new System.Exception("Rigidbody component not found in parent for " + gameObject.name);
+    }
 
     // !!注意!! この関数を必ず最初に呼び出すこと
     // thrustCoef: 推力係数, torqueCoef: トルク係数, maxRpm: 最大回転数
@@ -58,9 +62,6 @@ public class RotorEngine : MonoBehaviour
     {
         return maxRpm;
     }
-
-    // 目標回転数
-    float targetRpm = 0f;
 
     // ローターの目標回転数を設定する
     public void SetRpm(float rpm)
