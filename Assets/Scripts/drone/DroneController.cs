@@ -9,7 +9,7 @@ public class DroneController : MonoBehaviour
     public float throttle = 0.5f;
 
     // 目標となる角回転速度（ヨーイングの速度）を指定する。単位はラジアン/秒。
-    // プラスは上から見て反時計回り、マイナスは時計回り。
+    // プラスは上から見て時計回り、マイナスは反時計回り。
     const float minAngularVelocity = -Mathf.PI; // -180度/秒
     const float maxAngularVelocity = Mathf.PI;  // 180度/秒
     public float targetAngularVelocity = 0f;
@@ -61,7 +61,7 @@ public class DroneController : MonoBehaviour
     {
         float currentAngularVelocity = transform.InverseTransformDirection(GetComponent<Rigidbody>().angularVelocity).y;
         Yaw yawController = new Yaw();
-        return yawController.GetRpmDiff(currentAngularVelocity, targetAngularVelocity);
+        return yawController.GetRpmDiff(targetAngularVelocity, currentAngularVelocity);
     }
 
     float GetPitchRpmDiff()
