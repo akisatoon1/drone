@@ -9,8 +9,8 @@ public class DroneController : MonoBehaviour
     public float throttle = 0.5f;
 
     // 目標となる角回転速度（ヨーイングの速度）を指定する。単位はラジアン/秒。
-    const float minAngularVelocity = -10f;
-    const float maxAngularVelocity = 10f;
+    const float minAngularVelocity = -Mathf.PI; // -180度/秒
+    const float maxAngularVelocity = Mathf.PI;  // 180度/秒
     public float targetAngularVelocity = 0f;
 
     // 目標となるピッチ角度を指定する。単位はラジアン。
