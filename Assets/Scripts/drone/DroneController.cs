@@ -74,8 +74,8 @@ public class DroneController : MonoBehaviour
 
     float GetRollRpmDiff()
     {
-        float x = transform.forward.x;
-        float rollAngle = Mathf.Asin(x);
+        float y = transform.right.y;
+        float rollAngle = Mathf.Asin(y);
         Roll rollController = new Roll();
         return rollController.GetRpmDiff(targetRollAngle, rollAngle);
     }
