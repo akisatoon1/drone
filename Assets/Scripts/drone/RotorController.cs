@@ -9,6 +9,13 @@ public class RotorController
     RotorEngine rl;
     RotorEngine rr;
 
+    // 全てのローターは同じ性能であるため。
+    // これらのパラメータの意味に関する説明はRotorEngine.csを参照
+    const float thrustCoef = 0.1f;
+    const float torqueCoef = 10f;
+    const float maxRpm = 10f;
+
+
     public RotorController(Transform droneTransform)
     {
         fl = droneTransform.Find("RotorFL")?.GetComponent<RotorEngine>();
@@ -16,38 +23,14 @@ public class RotorController
         rl = droneTransform.Find("RotorRL")?.GetComponent<RotorEngine>();
         rr = droneTransform.Find("RotorRR")?.GetComponent<RotorEngine>();
 
-        ValidateRotors();
-        InitRortors();
-    }
-
-    void ValidateRotors()
-    {
-        if (fl == null) throw new System.Exception("FL rotor is not assigned.");
-        if (fr == null) throw new System.Exception("FR rotor is not assigned.");
-        if (rl == null) throw new System.Exception("RL rotor is not assigned.");
-        if (rr == null) throw new System.Exception("RR rotor is not assigned.");
-    }
-
-    const float thrustCoef = 0.1f;
-    const float torqueCoef = 10f;
-    const float maxRpm = 10f;
-
-    void InitRortors()
-    {
-        fl.Init(thrustCoef, torqueCoef, maxRpm, RotorEngine.RotationDirection.CW);
-        fr.Init(thrustCoef, torqueCoef, maxRpm, RotorEngine.RotationDirection.CCW);
-        rl.Init(thrustCoef, torqueCoef, maxRpm, RotorEngine.RotationDirection.CCW);
-        rr.Init(thrustCoef, torqueCoef, maxRpm, RotorEngine.RotationDirection.CW);
+        ValidateRotorEngines();
+        InitRortorEngines();
     }
 
     public float GetMaxRpm()
     {
         return maxRpm;
     }
-
-    /*
-        Rpmをセットする
-    */
 
     public void SetFLRpm(float rpm)
     {
@@ -67,6 +50,22 @@ public class RotorController
     public void SetRRRpm(float rpm)
     {
         SecureSetRpm(rr, rpm);
+    }
+
+    void ValidateRotorEngines()
+    {
+        if (fl == null) throw new System.Exception("FL rotor is not assigned.");
+        if (fr == null) throw new System.Exception("FR rotor is not assigned.");
+        if (rl == null) throw new System.Exception("RL rotor is not assigned.");
+        if (rr == null) throw new System.Exception("RR rotor is not assigned.");
+    }
+
+    void InitRortorEngines()
+    {
+        fl.Init(thrustCoef, torqueCoef, maxRpm, RotorEngine.RotationDirection.CW);
+        fr.Init(thrustCoef, torqueCoef, maxRpm, RotorEngine.RotationDirection.CCW);
+        rl.Init(thrustCoef, torqueCoef, maxRpm, RotorEngine.RotationDirection.CCW);
+        rr.Init(thrustCoef, torqueCoef, maxRpm, RotorEngine.RotationDirection.CW);
     }
 
     void SecureSetRpm(RotorEngine rotor, float rpm)
