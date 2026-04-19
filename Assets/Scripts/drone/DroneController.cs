@@ -25,6 +25,7 @@ public class DroneController : MonoBehaviour
     const float maxRollAngle = Mathf.PI / 4;  // 45度
     public float targetRollAngle = 0f;
 
+    // 4つのローターを制御するため
     RotorController rotorController;
 
     void Start()
@@ -32,8 +33,55 @@ public class DroneController : MonoBehaviour
         rotorController = new RotorController(transform) ?? throw new System.Exception("Failed to initialize RotorController.");
     }
 
+    void FixedUpdate()
+    {
+        ValidateThrottle();
+        ValidateAngularVelocity();
+        ValidatePitchAngle();
+        ValidateRollAngle();
+
+        float rpm = throttle * rotorController.GetMaxRpm();
+        float yawRpmDiff = GetYawRpmDiff();
+        float pitchRpmDiff = GetPitchRpmDiff();
+        float rollRpmDiff = GetRollRpmDiff();
+
+        rotorController.SetFLRpm(rpm + yawRpmDiff + pitchRpmDiff + rollRpmDiff);
+        rotorController.SetFRRpm(rpm - yawRpmDiff + pitchRpmDiff - rollRpmDiff);
+        rotorController.SetRLRpm(rpm - yawRpmDiff - pitchRpmDiff + rollRpmDiff);
+        rotorController.SetRRRpm(rpm + yawRpmDiff - pitchRpmDiff - rollRpmDiff);
+    }
+
+    /*
+        ドローンの動き(ヨー, ピッチ, ロール)を制御するための計算を行う
+        具体的には、それぞれの動きに必要なローターの回転数の差分を計算する。
+    */
+
+    float GetYawRpmDiff()
+    {
+        float currentAngularVelocity = transform.InverseTransformDirection(GetComponent<Rigidbody>().angularVelocity).y;
+        Yaw yawController = new Yaw();
+        return yawController.GetRpmDiff(currentAngularVelocity, targetAngularVelocity);
+    }
+
+    float GetPitchRpmDiff()
+    {
+        float y = transform.forward.y;
+        float pitchAngle = Mathf.Asin(y);
+        Pitch pitchController = new Pitch();
+        return pitchController.GetRpmDiff(targetPitchAngle, pitchAngle);
+    }
+
+    float GetRollRpmDiff()
+    {
+        float x = transform.forward.x;
+        float rollAngle = Mathf.Asin(x);
+        Roll rollController = new Roll();
+        return rollController.GetRpmDiff(targetRollAngle, rollAngle);
+    }
+
     /*
         物理エンジン計算に必要な値を検証するため
+        throttle, targetAngularVelocity, targetPitchAngle, targetRollAngleの値が、それぞれの定数で定められた範囲内にあるかを確認する。
     */
 
     void ValidateThrottle()
@@ -66,46 +114,5 @@ public class DroneController : MonoBehaviour
         {
             throw new System.Exception("Target roll angle must be between " + minRollAngle + " and " + maxRollAngle + ". Current value: " + targetRollAngle);
         }
-    }
-
-    void FixedUpdate()
-    {
-        ValidateThrottle();
-        ValidateAngularVelocity();
-        ValidatePitchAngle();
-        ValidateRollAngle();
-
-        float rpm = throttle * rotorController.GetMaxRpm();
-        float yawRpmDiff = GetYawRpmDiff();
-        float pitchRpmDiff = GetPitchRpmDiff();
-        float rollRpmDiff = GetRollRpmDiff();
-
-        rotorController.SetFLRpm(rpm + yawRpmDiff + pitchRpmDiff + rollRpmDiff);
-        rotorController.SetFRRpm(rpm - yawRpmDiff + pitchRpmDiff - rollRpmDiff);
-        rotorController.SetRLRpm(rpm - yawRpmDiff - pitchRpmDiff + rollRpmDiff);
-        rotorController.SetRRRpm(rpm + yawRpmDiff - pitchRpmDiff - rollRpmDiff);
-    }
-
-    float GetYawRpmDiff()
-    {
-        float currentAngularVelocity = transform.InverseTransformDirection(GetComponent<Rigidbody>().angularVelocity).y;
-        Yaw yawController = new Yaw();
-        return yawController.GetRpmDiff(currentAngularVelocity, targetAngularVelocity);
-    }
-
-    float GetPitchRpmDiff()
-    {
-        float y = transform.forward.y;
-        float pitchAngle = Mathf.Asin(y);
-        Pitch pitchController = new Pitch();
-        return pitchController.GetRpmDiff(targetPitchAngle, pitchAngle);
-    }
-
-    float GetRollRpmDiff()
-    {
-        float x = transform.forward.x;
-        float rollAngle = Mathf.Asin(x);
-        Roll rollController = new Roll();
-        return rollController.GetRpmDiff(targetRollAngle, rollAngle);
     }
 }
