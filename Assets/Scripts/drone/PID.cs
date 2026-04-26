@@ -1,11 +1,6 @@
-public class PID
+public class PID(float kp)
 {
-    float kp;
-
-    public PID(float kp)
-    {
-        this.kp = kp;
-    }
+    readonly float kp = kp;
 
     // PID制御の計算
     public float Compute(float target, float current)
