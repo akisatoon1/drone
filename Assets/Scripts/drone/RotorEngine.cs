@@ -51,7 +51,7 @@ public class RotorEngine : MonoBehaviour
         targetRpm = rpm;
     }
 
-    void Start()
+    void OnEnable()
     {
         DroneRb = GetComponentInParent<Rigidbody>() ?? throw new System.Exception("Rigidbody component not found in parent for " + gameObject.name);
     }

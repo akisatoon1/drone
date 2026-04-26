@@ -35,7 +35,7 @@ public class DroneController : MonoBehaviour
     Pitch pitch;
     Roll roll;
 
-    void Start()
+    void OnEnable()
     {
         rotorController = new RotorController(transform) ?? throw new System.Exception("Failed to initialize RotorController.");
         yaw = new Yaw();
