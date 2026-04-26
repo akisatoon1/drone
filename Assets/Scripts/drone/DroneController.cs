@@ -66,24 +66,29 @@ public class DroneController : MonoBehaviour
         具体的には、それぞれの動きに必要なローターの回転数の差分を計算する。
     */
 
+    // OnGUIで表示するため、現在のヨー角速度をプロパティとして公開する
+    public float CurrentAngularVelocity { get; private set; }
+
     float GetYawRpmDiff()
     {
-        float currentAngularVelocity = transform.InverseTransformDirection(GetComponent<Rigidbody>().angularVelocity).y;
-        return yaw.GetRpmDiff(targetAngularVelocity, currentAngularVelocity);
+        CurrentAngularVelocity = transform.InverseTransformDirection(GetComponent<Rigidbody>().angularVelocity).y;
+        return yaw.GetRpmDiff(targetAngularVelocity, CurrentAngularVelocity);
     }
+
+    public float CurrentPitchAngle { get; private set; }
 
     float GetPitchRpmDiff()
     {
-        float y = transform.forward.y;
-        float pitchAngle = Mathf.Asin(y);
-        return pitch.GetRpmDiff(targetPitchAngle, pitchAngle);
+        CurrentPitchAngle = Mathf.Asin(transform.forward.y);
+        return pitch.GetRpmDiff(targetPitchAngle, CurrentPitchAngle);
     }
+
+    public float CurrentRollAngle { get; private set; }
 
     float GetRollRpmDiff()
     {
-        float y = transform.right.y;
-        float rollAngle = -Mathf.Asin(y); // right.yは右傾きで負になるため符号反転
-        return roll.GetRpmDiff(targetRollAngle, rollAngle);
+        CurrentRollAngle = -Mathf.Asin(transform.right.y); // right.yは右傾きで負になるため符号反転
+        return roll.GetRpmDiff(targetRollAngle, CurrentRollAngle);
     }
 
     /*

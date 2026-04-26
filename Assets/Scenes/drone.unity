@@ -495,6 +495,7 @@ GameObject:
   - component: {fileID: 496359713}
   - component: {fileID: 496359714}
   - component: {fileID: 496359715}
+  - component: {fileID: 496359716}
   m_Layer: 0
   m_Name: Drone
   m_TagString: Untagged
@@ -562,9 +563,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DroneController
   throttle: 0.5
-  targetAngularVelocity: 3
+  targetAngularVelocity: 0
   targetPitchAngle: 0
   targetRollAngle: 0
+--- !u!114 &496359716
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 496359712}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d113fead7ce94384ab4dad250ca56e4c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AngularVelocityGraph
+  drone: {fileID: 496359715}
 --- !u!1001 &617604842
 PrefabInstance:
   m_ObjectHideFlags: 0
