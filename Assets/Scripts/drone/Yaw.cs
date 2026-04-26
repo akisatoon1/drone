@@ -1,7 +1,7 @@
 public class Yaw
 {
-    const float kp = 0.1f; // ヨーイングの強さを調整する係数
-    const float ki = 0f;
+    const float kp = 0.5f; // ヨーイングの強さを調整する係数
+    const float ki = 0.01f;
 
     PID pid;
 
