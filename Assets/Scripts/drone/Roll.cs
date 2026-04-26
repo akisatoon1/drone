@@ -1,12 +1,19 @@
 public class Roll
 {
-    const float coeff = 1f; // ロールの強さを調整する係数
+    const float kp = 1f;
+    const float ki = 0f;
+
+    PID pid;
+
+    public Roll()
+    {
+        pid = new PID(kp, ki);
+    }
 
     // ドローンの左右動作ロールを行うため
     // 目標となる角度になるための、RPMの差分を返す
     public float GetRpmDiff(float targetAngular, float currentAngular)
     {
-        PID pid = new PID(coeff);
         return pid.Compute(targetAngular, currentAngular);
     }
 }

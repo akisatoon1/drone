@@ -29,9 +29,18 @@ public class DroneController : MonoBehaviour
     // 4つのローターを制御するため
     RotorController rotorController;
 
+    // ヨー角速度、ピッチ角度、ロール角度を制御するための
+    // 回転数の差分を計算するクラス
+    Yaw yaw;
+    Pitch pitch;
+    Roll roll;
+
     void Start()
     {
         rotorController = new RotorController(transform) ?? throw new System.Exception("Failed to initialize RotorController.");
+        yaw = new Yaw();
+        pitch = new Pitch();
+        roll = new Roll();
     }
 
     void FixedUpdate()
@@ -60,24 +69,21 @@ public class DroneController : MonoBehaviour
     float GetYawRpmDiff()
     {
         float currentAngularVelocity = transform.InverseTransformDirection(GetComponent<Rigidbody>().angularVelocity).y;
-        Yaw yawController = new Yaw();
-        return yawController.GetRpmDiff(targetAngularVelocity, currentAngularVelocity);
+        return yaw.GetRpmDiff(targetAngularVelocity, currentAngularVelocity);
     }
 
     float GetPitchRpmDiff()
     {
         float y = transform.forward.y;
         float pitchAngle = Mathf.Asin(y);
-        Pitch pitchController = new Pitch();
-        return pitchController.GetRpmDiff(targetPitchAngle, pitchAngle);
+        return pitch.GetRpmDiff(targetPitchAngle, pitchAngle);
     }
 
     float GetRollRpmDiff()
     {
         float y = transform.right.y;
         float rollAngle = -Mathf.Asin(y); // right.yは右傾きで負になるため符号反転
-        Roll rollController = new Roll();
-        return rollController.GetRpmDiff(targetRollAngle, rollAngle);
+        return roll.GetRpmDiff(targetRollAngle, rollAngle);
     }
 
     /*
