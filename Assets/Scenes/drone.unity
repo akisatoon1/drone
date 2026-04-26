@@ -561,10 +561,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f3d824e591ffd4438b3307257b54a23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DroneController
-  throttle: 0.8
-  targetAngularVelocity: 0
+  throttle: 0.5
+  targetAngularVelocity: 3
   targetPitchAngle: 0
-  targetRollAngle: 0.785
+  targetRollAngle: 0
 --- !u!1001 &617604842
 PrefabInstance:
   m_ObjectHideFlags: 0

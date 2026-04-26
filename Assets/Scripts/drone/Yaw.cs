@@ -6,7 +6,7 @@ public class Yaw
     // 目標となる角回転速度になるための、RPMの差分を返す
     public float GetRpmDiff(float targetAngularVelocity, float currentAngularVelocity)
     {
-        PID pid = new PID();
-        return pid.Compute(targetAngularVelocity, currentAngularVelocity, coeff);
+        PID pid = new PID(coeff);
+        return pid.Compute(targetAngularVelocity, currentAngularVelocity);
     }
 }

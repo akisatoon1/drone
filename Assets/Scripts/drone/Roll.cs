@@ -6,7 +6,7 @@ public class Roll
     // 目標となる角度になるための、RPMの差分を返す
     public float GetRpmDiff(float targetAngular, float currentAngular)
     {
-        PID pid = new PID();
-        return pid.Compute(targetAngular, currentAngular, coeff);
+        PID pid = new PID(coeff);
+        return pid.Compute(targetAngular, currentAngular);
     }
 }
