@@ -35,12 +35,28 @@ public class DroneController : MonoBehaviour
     Pitch pitch;
     Roll roll;
 
+    Table table = new Table();
+
     void OnEnable()
     {
         rotorController = new RotorController(transform);
         yaw = new Yaw();
         pitch = new Pitch();
         roll = new Roll();
+
+        // CSV出力のため
+        table.AddColumn("time");
+        table.AddColumn("current");
+        table.AddColumn("target");
+    }
+
+    // csvをファイルに書き込むため
+    void OnDisable()
+    {
+        // CSV出力のため、テーブルの内容をCSVファイルに保存する
+        string filePath = "data/pid.csv";
+        table.Save(filePath);
+        Debug.Log("PID data saved to: " + filePath);
     }
 
     void FixedUpdate()
@@ -59,6 +75,15 @@ public class DroneController : MonoBehaviour
         rotorController.SetFRRpm(rpm - yawRpmDiff + pitchRpmDiff - rollRpmDiff);
         rotorController.SetRLRpm(rpm - yawRpmDiff - pitchRpmDiff + rollRpmDiff);
         rotorController.SetRRRpm(rpm + yawRpmDiff - pitchRpmDiff - rollRpmDiff);
+
+        // PIDチューニングのため、PID制御のデータをCSVに保存する
+        PIDData pitchData = new()
+        {
+            time = Time.time,
+            current = CurrentPitchAngle,
+            target = targetPitchAngle
+        };
+        AddCSVRow(table, pitchData);
     }
 
     /*
@@ -126,5 +151,21 @@ public class DroneController : MonoBehaviour
         {
             throw new System.Exception("Target roll angle must be between " + minRollAngle + " and " + maxRollAngle + ". Current value: " + targetRollAngle);
         }
+    }
+
+    struct PIDData
+    {
+        public float time;
+        public float current;
+        public float target;
+    }
+
+    void AddCSVRow(Table table, PIDData data)
+    {
+        TableRow newRow = new TableRow();
+        newRow.SetFloat("time", data.time);
+        newRow.SetFloat("current", data.current);
+        newRow.SetFloat("target", data.target);
+        table.AddRow(newRow);
     }
 }
