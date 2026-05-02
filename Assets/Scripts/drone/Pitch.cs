@@ -1,9 +1,9 @@
 public class Pitch
 {
-    const float kp = 0.63f;
+    const float kp = 23f;
     const float ki = 0f;
 
-    const float kd = 0f;
+    const float kd = 200f;
 
     PID pid;
 
