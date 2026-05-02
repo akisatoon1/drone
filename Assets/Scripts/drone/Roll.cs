@@ -2,12 +2,12 @@ public class Roll
 {
     const float kp = 1f;
     const float ki = 0f;
-
+    const float kd = 0f;
     PID pid;
 
     public Roll()
     {
-        pid = new PID(kp, ki);
+        pid = new PID(kp, ki, kd);
     }
 
     // ドローンの左右動作ロールを行うため
