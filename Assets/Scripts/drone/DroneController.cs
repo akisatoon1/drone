@@ -4,26 +4,26 @@ public class DroneController : MonoBehaviour
 {
     // スロットル: 0~1を指定
     // ドローンの推力を、最大出力に対する割合で指定する。
-    const float minThrottle = 0f;
-    const float maxThrottle = 1f;
+    public const float minThrottle = 0f;
+    public const float maxThrottle = 1f;
     public float throttle = 0.5f;
 
     // 目標となる角回転速度（ヨーイングの速度）を指定する。単位はラジアン/秒。
     // プラスは上から見て時計回り、マイナスは反時計回り。
-    const float minAngularVelocity = -Mathf.PI * 1.5f; // -270度/秒
-    const float maxAngularVelocity = Mathf.PI * 1.5f;  // 270度/秒
+    public const float minAngularVelocity = -Mathf.PI * 1.5f; // -270度/秒
+    public const float maxAngularVelocity = Mathf.PI * 1.5f;  // 270度/秒
     public float targetAngularVelocity = 0f;
 
     // 目標となるピッチ角度を指定する。単位はラジアン。
     // プラスは機首が上がる方向、マイナスは機首が下がる方向。
-    const float minPitchAngle = -Mathf.PI / 4; // -45度
-    const float maxPitchAngle = Mathf.PI / 4;  // 45度
+    public const float minPitchAngle = -Mathf.PI / 4; // -45度
+    public const float maxPitchAngle = Mathf.PI / 4;  // 45度
     public float targetPitchAngle = 0f;
 
     // 目標となるロール角度を指定する。単位はラジアン。
     // プラスは右に傾く方向、マイナスは左に傾く方向。
-    const float minRollAngle = -Mathf.PI / 4; // -45度
-    const float maxRollAngle = Mathf.PI / 4;  // 45度
+    public const float minRollAngle = -Mathf.PI / 4; // -45度
+    public const float maxRollAngle = Mathf.PI / 4;  // 45度
     public float targetRollAngle = 0f;
 
     // 4つのローターを制御するため
