@@ -43,7 +43,7 @@ public class DroneInput : MonoBehaviour
             ScaleStick(yawAction.ReadValue<float>(),
                        DroneController.minAngularVelocity, DroneController.maxAngularVelocity),
             DroneController.minAngularVelocity, DroneController.maxAngularVelocity);
-        drone.targetPitchAngle = Mathf.Clamp(
+        drone.targetPitchAngle = -Mathf.Clamp(
             ScaleStick(pitchAction.ReadValue<float>(),
                        DroneController.minPitchAngle, DroneController.maxPitchAngle),
             DroneController.minPitchAngle, DroneController.maxPitchAngle);
