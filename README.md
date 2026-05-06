@@ -28,6 +28,8 @@ flowchart LR
     RR -->|発生する力| Physics
 ```
 
+[source code](Assets/Scripts/drone/)
+
 ### 手順の概要
 1. ゲームコントローラの入力
 1. ドローンに姿勢目標を与える
